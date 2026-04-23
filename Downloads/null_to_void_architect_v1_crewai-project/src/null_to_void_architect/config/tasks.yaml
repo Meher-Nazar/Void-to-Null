@@ -1,0 +1,34 @@
+---
+audit_repository_structure:
+  description: 'Analyze the GitHub repository at {github_url} by extracting and examining
+    key files to understand the project structure, technology stack, dependencies,
+    and core functionality. Extract the repository owner and name from the URL, then
+    systematically fetch files including: README.md, package.json, requirements.txt,
+    Dockerfile, main source files, and configuration files. Pay special attention
+    to existing CLI usage examples, command-line arguments, and actual setup instructions.
+    If GitHub API fails, use web scraping as fallback to access the repository''s
+    main page and file contents.'
+  expected_output: 'A comprehensive audit report in markdown format containing: project
+    overview, technology stack analysis, dependency analysis, file structure summary,
+    key functionality identification, architecture patterns used, setup requirements,
+    notable features, exact CLI usage examples from existing documentation, and any
+    existing documentation gaps that the new README should address'
+  agent: github_repository_code_auditor
+generate_professional_readme:
+  description: Transform the comprehensive audit findings into a professional, well-structured
+    README.md file specifically tailored for the {github_url} project. Use the audit
+    findings to accurately reflect the project's actual technology stack, features,
+    and setup instructions. Pay special attention to using the correct dependency
+    management system (Poetry, npm, pip, etc.) as identified in the audit. Ensure
+    the README follows GitHub best practices and includes proper formatting, relevant
+    badges, and clear sections that match the project's actual architecture and requirements.
+  expected_output: 'A complete, production-ready README.md file in markdown format
+    that accurately reflects the audited repository, including: project title with
+    correct name, accurate description based on audit findings, relevant technology
+    badges, comprehensive table of contents, precise installation instructions using
+    the correct dependency management system found in the audit, realistic usage examples
+    based on actual project structure, feature list based on actual capabilities,
+    contributing guidelines, license information, and professional contact section'
+  agent: technical_documentation_writer
+  context:
+  - audit_repository_structure
